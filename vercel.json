@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "trace-demo.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/trace-demo.html" },
+    { "src": "/(.*)", "dest": "/trace-demo.html" }
+  ]
+}
