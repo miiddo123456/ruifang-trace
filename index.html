@@ -270,21 +270,6 @@
       color: #333;
     }
     .search-box input::placeholder { color: #ccc; }
-    .search-box .scan-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: #f5f5f5;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background .2s;
-      flex-shrink: 0;
-    }
-    .search-box .scan-btn:active { background: #e8e8e8; }
     .search-box .search-submit {
       padding: 7px 16px;
       border: none;
@@ -940,7 +925,6 @@
       <div class="search-box">
         <span class="search-icon">🔍</span>
         <input type="text" id="homeCodeInput" placeholder="输入溯源码，查询产品溯源信息" value="">
-        <button class="scan-btn" onclick="simulateScan()" title="扫码">📷</button>
         <button class="search-submit" onclick="homeSearch()">查 询</button>
       </div>
     </div>
@@ -1092,7 +1076,7 @@
       <!-- Brand Story -->
       <div class="section-card brand-story" style="animation-delay:0.25s">
         <div class="section-title">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ff6b6b"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/></svg>
           品牌故事
         </div>
         <p>瑞芳鱼卷源自福建泉州百年非遗工艺，精选东海优质马鲛鱼，经过去鳞、去骨、打浆、成型、蒸煮等多道传统工序精心制作。我们融合现代食品安全管理体系与区块链溯源技术，确保每一口都是地道闽南风味，让您吃得放心，品得安心。</p>
@@ -1212,17 +1196,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function goHome() {
   showPage('homePage');
-  $('homeCodeInput').focus();
 }
 
 // ======================== HOME SEARCH ========================
 function fillCode(code) {
   $('homeCodeInput').value = code;
-}
-
-function simulateScan() {
-  showToast('📷 扫码功能已启动（演示模式下自动填充演示码）');
-  $('homeCodeInput').value = 'RFDEMO0000000001';
 }
 
 function homeSearch() {
